@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Quartinho da Diversão</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" integrity="sha384-2zrRDgDHSYB/GN3nFW3fsZXoxEhKIr3N2h63Tc6DEOB9JJdFIu8xMJT2Cph/gBil" crossorigin="anonymous"></script>
+<style>
+:root{
+  --bg:#12071f; --bg2:#1b0b30; --card:#24103d; --card2:#2c1550; --line:#4a2a7a;
+  --text:#fff8f0; --muted:#c9b8e8; --pink:#ff2e88; --pink2:#ff5aa5; --green:#9be815;
+  --yellow:#ffd21f; --danger:#ff5470; --radius:20px;
+  --area-bg:var(--bg); --area-card:var(--card); --accent:var(--pink);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--area-bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh;transition:background .3s}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:40px}
+input,select,textarea{width:100%;background:#170a2b;border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-height:48px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pink)}
+textarea{resize:vertical;min-height:84px}
+label{display:block;font-weight:700;margin:16px 0 7px}
+a{color:var(--pink2)}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--area-bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06);padding:14px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(19px,5vw,25px);font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1 span{color:var(--pink)}
+main{max-width:760px;margin:0 auto;padding:18px 16px 118px}
+.card{background:var(--area-card);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.muted{color:var(--muted);line-height:1.55}
+.small{font-size:13px}
+h2{font-size:26px;margin:4px 0 8px;letter-spacing:-.02em}
+h3{margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pink);color:#fff;font-weight:900;border-radius:999px;padding:13px 22px;min-height:50px;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--card2);border:1px solid var(--line)}
+.btn.green{background:var(--green);color:#14240a}
+.btn.danger{background:#3d0f22;color:var(--danger);border:1px solid #6e1c38}
+.btn.block{width:100%}
+.btn:disabled{opacity:.55;cursor:wait}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.pills{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.pill{background:var(--card2);border:1px solid var(--line);color:var(--text);font-weight:900;border-radius:999px;padding:11px 17px;min-height:44px;text-transform:uppercase;font-size:13px;letter-spacing:.03em}
+.pill.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.choice{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--card2);border:2px solid transparent;border-radius:16px;padding:16px;font-weight:800;margin-bottom:10px;min-height:58px}
+.choice .dot{width:26px;height:26px;border-radius:50%;background:#0d0518;border:2px solid var(--muted);flex:none;display:grid;place-items:center}
+.choice.on{background:var(--pink);color:#fff}
+.choice.on .dot{border-color:#fff;background:rgba(255,255,255,.25)}
+.choice.on .dot::after{content:"";width:11px;height:11px;border-radius:50%;background:#fff}
+.check{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border-radius:16px;padding:15px;margin:16px 0;line-height:1.45;font-weight:600}
+.check input{width:24px;height:24px;min-height:24px;flex:none;accent-color:var(--pink);margin-top:1px}
+.tabs{display:flex;background:#170a2b;border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:18px}
+.tabs button{flex:1;border-radius:999px;font-weight:900;color:var(--muted);min-height:46px}
+.tabs button.on{background:var(--pink);color:#fff}
+.badge{display:inline-block;background:var(--yellow);color:#1a1400;font-weight:900;font-size:11px;letter-spacing:.05em;border-radius:7px;padding:4px 8px;text-transform:uppercase}
+.badge.green{background:var(--green);color:#14240a}
+.badge.pink{background:var(--pink);color:#fff}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--card2);border:3px solid var(--pink);display:grid;place-items:center;font-weight:900;font-size:22px;color:var(--pink2);flex:none;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.sm{width:42px;height:42px;font-size:16px;border-width:2px}
+.post-media{width:100%;border-radius:16px;margin-top:12px;background:#0d0518;max-height:70dvh;object-fit:contain;display:block}
+.actions{display:flex;gap:6px;margin-top:12px;border-top:1px solid rgba(255,255,255,.08);padding-top:10px;flex-wrap:wrap}
+.actions button{font-weight:800;color:var(--muted);border-radius:999px;padding:9px 13px;min-height:40px}
+.actions button.liked{color:var(--pink2)}
+.actions button:hover{background:rgba(255,255,255,.06)}
+.comment{display:flex;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
+.empty{text-align:center;padding:38px 20px;color:var(--muted);line-height:1.6}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(13,5,24,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+footer button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;color:var(--muted);font-weight:800;font-size:13px;min-height:62px;position:relative}
+footer button svg{width:24px;height:24px}
+footer button.on{color:var(--pink2)}
+footer button.on::after{content:"";position:absolute;bottom:5px;width:34px;height:4px;border-radius:4px;background:var(--pink)}
+.sheet-wrap{position:fixed;inset:0;z-index:60;background:rgba(5,2,12,.72);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg2);width:100%;max-width:760px;max-height:88dvh;overflow:auto;border-radius:26px 26px 0 0;padding:22px 18px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line)}
+@media(min-width:700px){.sheet-wrap{align-items:center}.sheet{border-radius:26px;margin:20px}}
+.temas-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tema{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 12px;font-weight:900;font-size:17px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:104px;justify-content:center}
+.tema svg{width:27px;height:27px;color:var(--pink2)}
+.tema.on{border-color:var(--pink);background:var(--card2)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;background:#fff;color:#1b0b30;font-weight:800;border-radius:999px;padding:13px 20px;box-shadow:0 12px 34px rgba(0,0,0,.45);max-width:92vw;text-align:center}
+.toast.err{background:#ffd9e1;color:#6e0f2c}
+.msg-row{display:flex;margin:8px 0}
+.msg-row.me{justify-content:flex-end}
+.bubble{max-width:82%;background:var(--card2);border-radius:18px 18px 18px 5px;padding:11px 14px;line-height:1.45;overflow-wrap:anywhere}
+.msg-row.me .bubble{background:var(--pink);color:#fff;border-radius:18px 18px 5px 18px}
+.chatbox{display:flex;gap:9px;position:sticky;bottom:84px;background:var(--area-bg);padding:10px 0}
+.chatbox input{flex:1}
+.list-item{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:var(--area-card);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:15px;margin-bottom:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.price{font-size:22px;font-weight:900;color:var(--green)}
+.kicker{color:var(--green);font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+.hero{text-align:center;padding:26px 8px 8px}
+.hero h2{font-size:clamp(30px,8vw,44px)}
+.hero h2 span{color:var(--pink)}
+code{background:#170a2b;border:1px solid var(--line);border-radius:8px;padding:2px 7px;overflow-wrap:anywhere}
+.spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--pink);border-radius:50%;margin:40px auto;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}*{transition:none!important}}
+.file-label{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--line);border-radius:16px;padding:16px;font-weight:800;color:var(--muted);cursor:pointer;margin:12px 0;min-height:56px;text-align:center}
+.file-label input{display:none}
+.rank-num{font-size:24px;font-weight:900;color:var(--yellow);width:38px;text-align:center;flex:none}
+</style>
+</head>
+<body>
+<header><h1>Quartinho da <span>Diversão</span></h1></header>
+<main id="app"><div class="spin" aria-label="Carregando"></div></main>
+<div id="overlay"></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   QUARTINHO DA DIVERSÃO — versão estática para GitHub Pages
+   Repositório: Quartinho-da-Diversao/Quartinho-Gostoso
+   Banco/login/mídias: Supabase.
+
+   Para publicar sem tela de configuração, cole abaixo SOMENTE a chave
+   publishable (sb_publishable_...) ou anon do projeto.
+   NUNCA cole service_role / secret key aqui: ela ignora toda a
+   segurança do banco. A proteção real é o RLS das tabelas.
+   ===================================================================== */
+const SUPABASE_URL = "https://nugremmgzdayfthrvrfi.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = ""; /* <- cole a chave publishable aqui */
+const BUCKET = "quartinho-midias";
+const REPO_URL = "https://github.com/Quartinho-da-Diversao/Quartinho-Gostoso";
+
+const AREAS = {
+  exibicao:{nome:"Exibição",desc:"Cada um exibe o próprio conteúdo adulto, só na sua subaba, com curtidas e comentários, sem repost."},
+  desabafo:{nome:"Desabafo",desc:"Para desabafar, se curar ou falar de fetiches, sem julgamento."},
+  goonerzinhos:{nome:"Goonerzinhos",desc:"A comunidade, o feed e o ranking de Leitadas, os pontos da brincadeira."},
+  goonerstore:{nome:"GoonerStore",desc:"Vitrine de interesse em packs, assinaturas e Findom. Sem pagamento pela plataforma: qualquer combinação é direta entre os participantes, fora daqui."}
+};
+const SUBTABS = {
+  mulheres:[["novinhas","Novinhas +18"],["hotwifes","Hotwifes"],["namoradas","Namoradas"]],
+  homens:[["novinhos","Novinhos +18"],["cuckolds","Cuckolds"],["namorados","Namorados"]]
+};
+const CHOICES = [
+  ["homem","mulheres","Sou homem e quero ver mulheres"],
+  ["homem","homens","Sou homem e quero ver homens"],
+  ["mulher","homens","Sou mulher e quero ver homens"],
+  ["mulher","mulheres","Sou mulher e quero ver mulheres"]
+];
+const ICONS = {
+  temas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  dm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  perfil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>',
+  regras:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/></svg>',
+  olho:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg>',
+  lua:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>',
+  coroa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6L3 8Z"/></svg>',
+  estrela:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8L12 3Z"/></svg>',
+  diamante:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10l4 6-9 12L3 9l4-6Z"/><path d="M3 9h18M12 21 8.5 9 12 3l3.5 6L12 21"/></svg>'
+};
+
+let sb = null;
+const S = {
+  user:null, profile:null, view:"feed", area:localStorage.getItem("qd_area")||"exibicao",
+  subtab:null, posts:[], ads:[], likes:new Set(), comments:{}, openComments:new Set(),
+  conversations:[], chat:null, messages:[], profiles:{}, signed:{}, appearance:{},
+  admTab:"usuarios", authMode:"entrar", choice:0, tourStep:null, ranking:[], balance:0, ledger:[]
+};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const when = iso => new Date(iso).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+const money = cents => cents==null ? "A combinar" : (cents/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+function toast(msg, err){
+  $("#toast").innerHTML = '<div class="toast'+(err?" err":"")+'">'+esc(msg)+"</div>";
+  setTimeout(()=>{ $("#toast").innerHTML=""; }, 4200);
+}
+function fail(e, prefix){
+  console.error(e);
+  toast((prefix||"Algo deu errado")+": "+(e && e.message ? e.message : e), true);
+}
+function sideOf(p){
+  if(!p) return "mulheres";
+  return p.want_to_see === "homens" ? "homens" : "mulheres";
+}
+function choiceLabel(p){
+  if(!p) return "";
+  const sou = p.i_am==="mulher" ? "Sou mulher" : p.i_am==="casal" ? "Somos um casal" : p.i_am==="outro" ? "Sou outra pessoa" : "Sou homem";
+  const ver = p.want_to_see==="ambos" ? "quero ver todos" : "quero ver "+p.want_to_see;
+  return sou+" e "+ver;
+}
+async function signedUrl(path){
+  if(!path) return null;
+  if(S.signed[path]) return S.signed[path];
+  const {data,error} = await sb.storage.from(BUCKET).createSignedUrl(path, 3600);
+  if(error) return null;
+  S.signed[path] = data.signedUrl;
+  return data.signedUrl;
+}
+async function hydrateMedia(items, key){
+  await Promise.all(items.map(async it=>{
+    if(it[key]) it._url = await signedUrl(it[key]);
+    if(it.author && it.author.avatar_path) it.author._avatar = await signedUrl(it.author.avatar_path);
+    if(it.seller && it.seller.avatar_path) it.seller._avatar = await signedUrl(it.seller.avatar_path);
+  }));
+}
+function avatarHtml(p, sm){
+  const letter = esc((p && p.username ? p.username[0] : "?").toUpperCase());
+  const img = p && p._avatar ? '<img src="'+esc(p._avatar)+'" alt="">' : letter;
+  return '<div class="avatar'+(sm?" sm":"")+'">'+img+"</div>";
+}
+function footerHtml(active){
+  const item = (view,icon,label)=>'<button class="'+(active===view?"on":"")+'" data-action="nav" data-view="'+view+'">'+ICONS[icon]+"<span>"+label+"</span></button>";
+  return "<footer>"+item("temas","temas","Temas")+item("dm","dm","DM")+item("perfil","perfil","Perfil")+item("regras","regras","Regras")+"</footer>";
+}
+function applyAppearance(){
+  const key = S.view==="dm" ? "appearance.area.dm"
+    : S.view==="perfil" ? "appearance.area.perfil"
+    : S.view==="regras" ? "appearance.area.regras"
+    : "appearance.area."+S.area;
+  const app = S.appearance["appearance.app"] || {};
+  const area = S.appearance[key] || {};
+  const boxes = S.appearance["appearance.text_boxes"] || {};
+  const root = document.documentElement.style;
+  const bg = area.background || app.background;
+  if(bg) root.setProperty("--area-bg", bg);
+  const card = area.card_background || boxes.background;
+  if(card) root.setProperty("--area-card", card);
+  if(area.accent || app.accent) root.setProperty("--accent", area.accent || app.accent);
+  if(boxes.border) root.setProperty("--line", boxes.border);
+}
+async function loadAppearance(){
+  try{
+    const {data} = await sb.from("platform_settings").select("key,value").like("key","appearance.%");
+    (data||[]).forEach(r=>{ S.appearance[r.key]=r.value||{}; });
+  }catch(e){ /* tema padrão */ }
+  applyAppearance();
+}
+/* ---------------- Configuração inicial (chave publishable) ---------------- */
+function renderConfig(){
+  $("#app").innerHTML =
+  '<section class="hero"><p class="kicker">Somente maiores de 18 anos</p>'+
+  "<h2>Quartinho da <span>Diversão</span></h2>"+
+  '<p class="muted">O quartel-general da zoeira adulta: perfil aberto para logados maiores de 18 anos, cada publicação na sua área, só com curtidas e comentários, sem repost.</p></section>'+
+  '<section class="card"><h3>Conectar ao banco de dados</h3>'+
+  '<p class="muted">Falta um passo único: colar a chave <strong>publishable</strong> do projeto no Supabase. Ela fica guardada neste navegador e é a chave feita para ir no site, protegida pelas regras de segurança do banco.</p>'+
+  '<p class="muted small">No Supabase: <strong>Project Settings → API Keys</strong>. Copie a chave que começa com <code>sb_publishable_</code> (ou a antiga <code>anon</code>).<br><strong>Nunca</strong> cole aqui a chave <code>service_role</code> ou <code>secret</code>: ela ignora toda a segurança.</p>'+
+  '<label for="cfg-key">Chave publishable do Supabase</label>'+
+  '<input id="cfg-key" type="text" autocomplete="off" spellcheck="false" placeholder="sb_publishable_...">'+
+  '<p class="muted small">Projeto já definido: <code>'+esc(SUPABASE_URL)+'</code></p>'+
+  '<button class="btn block" data-action="save-key">Conectar e entrar</button></section>';
+}
+function saveKey(){
+  const key = $("#cfg-key").value.trim();
+  if(!key) return toast("Cole a chave publishable primeiro.", true);
+  if(key.includes("service_role") || key.startsWith("sb_secret_"))
+    return toast("Essa é a chave secreta. Cole somente a publishable/anon.", true);
+  if(!key.startsWith("sb_publishable_") && !key.startsWith("eyJ"))
+    return toast("Essa chave não parece publishable/anon. Confira no Supabase.", true);
+  localStorage.setItem("qd_supabase_key", key);
+  location.reload();
+}
+
+/* ---------------- Cadastro e login ---------------- */
+function renderAuth(){
+  const entrar = S.authMode==="entrar";
+  const choices = CHOICES.map((c,i)=>
+    '<button type="button" class="choice'+(S.choice===i?" on":"")+'" data-action="choice" data-i="'+i+'"><span class="dot"></span>'+esc(c[2])+"</button>").join("");
+  $("#app").innerHTML =
+  '<section class="hero"><p class="kicker">Somente maiores de 18 anos</p>'+
+  "<h2>Quartinho da <span>Diversão</span></h2>"+
+  '<p class="muted">Perfil aberto para logados +18. Email e senha nunca aparecem para ninguém.</p></section>'+
+  '<section class="card"><div class="tabs">'+
+  '<button class="'+(entrar?"on":"")+'" data-action="auth-mode" data-mode="entrar">Entrar</button>'+
+  '<button class="'+(!entrar?"on":"")+'" data-action="auth-mode" data-mode="criar">Criar conta</button></div>'+
+  (entrar ? "" :
+    '<label for="auth-username">Nome de usuário / apelido</label>'+
+    '<input id="auth-username" autocomplete="username" maxlength="30" placeholder="Ex.: BudyGoon27">'+
+    '<label>Minha escolha de cadastro</label>'+choices+
+    '<p class="muted small">Quem quer ver mulheres vê só Novinhas +18, Hotwifes e Namoradas na Exibição. Quem quer ver homens vê só Novinhos +18, Cuckolds e Namorados. Dá para mudar depois no perfil.</p>')+
+  '<label for="auth-email">Email (privado, nunca aparece no perfil)</label>'+
+  '<input id="auth-email" type="email" autocomplete="email" placeholder="voce@email.com">'+
+  '<label for="auth-pass">Senha</label>'+
+  '<input id="auth-pass" type="password" autocomplete="'+(entrar?"current-password":"new-password")+'" placeholder="Sua senha">'+
+  (entrar ? "" :
+    '<label class="check"><input type="checkbox" id="auth-adult"><span>Confirmo que sou <strong>maior de 18 anos</strong> e aceito as regras da casa: só conteúdo meu, adulto e com consentimento de quem aparece. Sem IA, sem deepfake, sem troca de rosto.</span></label>')+
+  '<button class="btn block" data-action="auth-submit">'+(entrar?"Entrar no Quartinho":"Criar minha conta +18")+"</button>"+
+  (entrar ? '<p class="muted small" style="text-align:center;margin-top:14px">Esqueceu a senha? <a href="#" data-action="reset-pass">Receber link por email</a></p>' : "")+
+  "</section>";
+}
+async function authSubmit(btn){
+  const email = $("#auth-email").value.trim();
+  const pass = $("#auth-pass").value;
+  if(!email || !pass) return toast("Preencha email e senha.", true);
+  btn.disabled = true;
+  try{
+    if(S.authMode==="entrar"){
+      const {error} = await sb.auth.signInWithPassword({email, password:pass});
+      if(error) throw error;
+    }else{
+      const username = $("#auth-username").value.trim();
+      if(!/^[A-Za-z0-9_]{3,30}$/.test(username))
+        throw new Error("Usuário deve ter 3 a 30 letras, números ou _.");
+      if(!$("#auth-adult").checked)
+        throw new Error("Confirme que você é maior de 18 anos.");
+      const [i_am, want] = CHOICES[S.choice];
+      const {data,error} = await sb.auth.signUp({email, password:pass,
+        options:{data:{username, i_am, want_to_see:want, is_adult:true}}});
+      if(error) throw error;
+      if(!data.session){
+        toast("Conta criada. Confirme o email que o Supabase enviou e depois entre.");
+        S.authMode = "entrar"; renderAuth(); return;
+      }
+    }
+    await afterLogin();
+  }catch(e){ fail(e, "Não deu para entrar"); btn.disabled=false; }
+}
+async function ensureProfile(){
+  const {data,error} = await sb.from("profiles").select("*").eq("id", S.user.id).maybeSingle();
+  if(error) throw error;
+  if(data){ S.profile = data; return true; }
+  const meta = S.user.user_metadata || {};
+  if(meta.username && meta.is_adult){
+    const row = {id:S.user.id, username:meta.username, i_am:meta.i_am||"homem",
+      want_to_see:meta.want_to_see||"mulheres", is_adult:true,
+      age_confirmed_at:new Date().toISOString()};
+    const ins = await sb.from("profiles").insert(row).select().single();
+    if(ins.error) throw ins.error;
+    S.profile = ins.data; return true;
+  }
+  return false;
+}
+function renderCompleteProfile(){
+  const choices = CHOICES.map((c,i)=>
+    '<button type="button" class="choice'+(S.choice===i?" on":"")+'" data-action="choice" data-i="'+i+'"><span class="dot"></span>'+esc(c[2])+"</button>").join("");
+  $("#app").innerHTML = '<section class="card"><h2>Complete seu perfil</h2>'+
+  '<p class="muted">Falta só o apelido e a sua escolha para abrir o feed certo para você.</p>'+
+  '<label for="cp-username">Nome de usuário / apelido</label><input id="cp-username" maxlength="30">'+
+  "<label>Minha escolha</label>"+choices+
+  '<label class="check"><input type="checkbox" id="cp-adult"><span>Confirmo que sou maior de 18 anos.</span></label>'+
+  '<button class="btn block" data-action="complete-profile">Salvar e entrar</button></section>';
+}
+async function afterLogin(){
+  const {data} = await sb.auth.getSession();
+  S.user = data.session ? data.session.user : null;
+  if(!S.user){ renderAuth(); return; }
+  try{
+    const ok = await ensureProfile();
+    if(!ok){ renderCompleteProfile(); return; }
+  }catch(e){ fail(e,"Erro ao carregar perfil"); renderAuth(); return; }
+  if(S.profile.banned){
+    $("#app").innerHTML = '<section class="card empty"><h2>Conta suspensa</h2><p>Seu acesso foi suspenso pela moderação.'+
+      (S.profile.banned_reason ? "<br>Motivo: "+esc(S.profile.banned_reason) : "")+
+      '</p><button class="btn ghost" data-action="sign-out">Sair</button></section>';
+    return;
+  }
+  if(!SUBTABS[sideOf(S.profile)].some(t=>t[0]===S.subtab))
+    S.subtab = SUBTABS[sideOf(S.profile)][0][0];
+  await loadAppearance();
+  S.view = "feed";
+  await render();
+  if(!localStorage.getItem("qd_tour_"+S.user.id)) startTour();
+}
+
+/* ---------------- Feed (lobby principal) ---------------- */
+async function loadFeed(){
+  if(S.area==="goonerstore"){
+    const {data,error} = await sb.from("store_ads")
+      .select("*, seller:profiles!seller_id(id,username,avatar_path,is_admin)")
+      .eq("status","active").order("created_at",{ascending:false}).limit(60);
+    if(error) throw error;
+    S.ads = data||[]; await hydrateMedia(S.ads,"media_path");
+    return;
+  }
+  let q = sb.from("posts")
+    .select("*, author:profiles!author_id(id,username,avatar_path,is_admin,title)")
+    .eq("area",S.area).eq("status","published")
+    .order("created_at",{ascending:false}).limit(60);
+  if(S.area==="exibicao") q = q.eq("subtab", S.subtab);
+  const {data,error} = await q;
+  if(error) throw error;
+  S.posts = data||[];
+  await hydrateMedia(S.posts,"media_path");
+  const ids = S.posts.map(p=>p.id);
+  S.likes = new Set();
+  if(ids.length){
+    const {data:likes} = await sb.from("post_likes").select("post_id")
+      .eq("user_id",S.user.id).in("post_id",ids);
+    (likes||[]).forEach(l=>S.likes.add(l.post_id));
+  }
+  if(S.area==="goonerzinhos"){
+    const {data:rank} = await sb.from("coin_balances")
+      .select("user_id,balance").order("balance",{ascending:false}).limit(20);
+    S.ranking = rank||[];
+    if(S.ranking.length){
+      const {data:ps} = await sb.from("profiles").select("id,username,avatar_path")
+        .in("id", S.ranking.map(r=>r.user_id));
+      const map = {}; (ps||[]).forEach(p=>map[p.id]=p);
+      S.ranking.forEach(r=>r.profile = map[r.user_id]);
+      await Promise.all(S.ranking.map(async r=>{
+        if(r.profile && r.profile.avatar_path) r.profile._avatar = await signedUrl(r.profile.avatar_path);
+      }));
+    }
+  }
+}
+function mediaHtml(item){
+  if(!item._url) return "";
+  if(item.media_type==="video") return '<video class="post-media" controls playsinline src="'+esc(item._url)+'"></video>';
+  if(item.media_type==="audio") return '<audio controls style="width:100%;margin-top:12px" src="'+esc(item._url)+'"></audio>';
+  return '<img class="post-media" loading="lazy" alt="Mídia da publicação" src="'+esc(item._url)+'">';
+}
+function postHtml(p){
+  const mine = p.author_id===S.user.id;
+  const comments = S.comments[p.id];
+  let commentsHtml = "";
+  if(S.openComments.has(p.id)){
+    commentsHtml = '<div id="comments-'+p.id+'">'+
+      (comments ? comments.map(c=>
+        '<div class="comment">'+avatarHtml(c.author,true)+'<div><strong>@'+esc(c.author?c.author.username:"?")+"</strong> "+
+        '<span class="muted small">'+when(c.created_at)+"</span><div>"+esc(c.body)+"</div></div></div>").join("")
+        : '<p class="muted small">Carregando comentários...</p>')+
+      '<div class="row" style="margin-top:12px"><input id="comment-input-'+p.id+'" placeholder="Escreva um comentário" maxlength="1000" style="flex:1;min-width:180px">'+
+      '<button class="btn" data-action="send-comment" data-id="'+p.id+'">Comentar</button></div></div>';
+  }
+  return '<article class="card"><div class="row spread"><button class="row" style="text-align:left" data-action="open-profile" data-id="'+p.author_id+'">'+
+    avatarHtml(p.author,true)+'<span><strong>@'+esc(p.author?p.author.username:"usuário")+"</strong>"+
+    (p.author && p.author.is_admin ? ' <span class="badge">Administrador</span>' : "")+
+    '<br><span class="muted small">'+when(p.created_at)+"</span></span></button>"+
+    (mine ? '<button class="btn danger" data-action="delete-post" data-id="'+p.id+'">Apagar</button>' : "")+"</div>"+
+    (p.caption ? '<p style="line-height:1.55;overflow-wrap:anywhere">'+esc(p.caption)+"</p>" : "")+
+    mediaHtml(p)+
+    '<div class="actions">'+
+    '<button class="'+(S.likes.has(p.id)?"liked":"")+'" data-action="like" data-id="'+p.id+'">'+(S.likes.has(p.id)?"♥":"♡")+" "+p.likes_count+" curtidas</button>"+
+    '<button data-action="toggle-comments" data-id="'+p.id+'">💬 '+p.comments_count+" comentários</button>"+
+    (mine ? "" : '<button data-action="dm-user" data-id="'+p.author_id+'" data-name="'+esc(p.author?p.author.username:"")+'">DM</button>'+
+      '<button data-action="report" data-post="'+p.id+'" data-user="'+p.author_id+'">Denunciar</button>')+
+    "</div>"+commentsHtml+"</article>";
+}
+function composerHtml(){
+  if(S.area==="goonerstore"){
+    return '<section class="card"><h3>Anunciar na GoonerStore</h3>'+
+    '<p class="muted small">Vitrine de interesse, sem pagamento pela plataforma e sem chave Pix no anúncio. A combinação é direta entre vocês, fora daqui.</p>'+
+    '<label for="ad-title">Título do anúncio</label><input id="ad-title" maxlength="120" placeholder="Ex.: Pack personalizado, assinatura, tributo...">'+
+    '<label for="ad-desc">Descrição</label><textarea id="ad-desc" maxlength="2000" placeholder="Conte o que você oferece e como prefere combinar"></textarea>'+
+    '<div class="grid2"><div><label for="ad-cat">Categoria</label><input id="ad-cat" maxlength="60" placeholder="Pack, assinatura, Findom..."></div>'+
+    '<div><label for="ad-price">Preço de referência (R$, opcional)</label><input id="ad-price" inputmode="decimal" placeholder="Ex.: 29,90"></div></div>'+
+    '<label class="file-label">Adicionar foto ou vídeo (opcional)<input type="file" id="ad-file" accept="image/*,video/*"></label>'+
+    '<button class="btn block" data-action="create-ad">Publicar anúncio</button></section>';
+  }
+  const sub = S.area==="exibicao"
+    ? '<p class="muted small">Você publica direto na subaba aberta no topo: <strong>'+
+      esc((SUBTABS[sideOf(S.profile)].find(t=>t[0]===S.subtab)||[])[1]||"")+
+      "</strong>. Só conteúdo seu, maior de idade e com consentimento de quem aparece.</p>" : "";
+  return '<section class="card"><div class="row">'+avatarHtml(S.profile,true)+
+    "<div><strong>@"+esc(S.profile.username)+'</strong><br><span class="muted small">Postar em '+esc(AREAS[S.area].nome)+"</span></div></div>"+
+    sub+
+    '<label for="post-caption" class="small">Sua publicação</label>'+
+    '<textarea id="post-caption" maxlength="2000" placeholder="'+(S.area==="desabafo"?"Desabafe sem julgamento...":"Escreva sua legenda...")+'"></textarea>'+
+    '<label class="file-label">Adicionar foto, vídeo ou áudio<input type="file" id="post-file" accept="image/*,video/*,audio/*"></label>'+
+    '<button class="btn block" data-action="create-post">Publicar em '+esc(AREAS[S.area].nome)+"</button></section>";
+}
+function rankingHtml(){
+  if(S.area!=="goonerzinhos") return "";
+  const titles = b => b>=50?"DEUS DO GOON":b>=30?"Lenda do Quartinho":b>=15?"Gooner veterano":b>=5?"Gooner em ascensão":"Iniciante casto";
+  const rows = S.ranking.length ? S.ranking.map((r,i)=>
+    '<div class="list-item"><div class="rank-num">'+(i===0?"♛":i+1)+"</div>"+avatarHtml(r.profile,true)+
+    '<div style="flex:1"><strong>@'+esc(r.profile?r.profile.username:"usuário")+'</strong><br><span class="muted small">'+titles(r.balance)+"</span></div>"+
+    "<strong>"+r.balance+" Leitadas</strong></div>").join("")
+    : '<p class="muted">O ranking ainda está vazio. Leitada é só ponto da brincadeira, sem valor em dinheiro.</p>';
+  return '<section class="card"><p class="kicker">Ranking</p><h3>Goonerzinhos da temporada</h3>'+rows+"</section>";
+}
+function adHtml(a){
+  const mine = a.seller_id===S.user.id;
+  return '<article class="card"><div class="row spread"><button class="row" style="text-align:left" data-action="open-profile" data-id="'+a.seller_id+'">'+
+    avatarHtml(a.seller,true)+'<span><strong>@'+esc(a.seller?a.seller.username:"usuário")+'</strong><br><span class="muted small">'+when(a.created_at)+"</span></span></button>"+
+    (a.category ? '<span class="badge pink">'+esc(a.category)+"</span>" : "")+"</div>"+
+    "<h3 style='margin-top:14px'>"+esc(a.title)+"</h3>"+
+    (a.description ? '<p class="muted" style="overflow-wrap:anywhere">'+esc(a.description)+"</p>" : "")+
+    mediaHtml(a)+
+    '<div class="row spread" style="margin-top:14px"><span class="price">'+money(a.price_cents)+'</span>'+
+    (mine ? '<button class="btn danger" data-action="delete-ad" data-id="'+a.id+'">Apagar anúncio</button>'
+          : '<span class="row"><button class="btn green" data-action="interest" data-id="'+a.id+'">Tenho interesse</button>'+
+            '<button class="btn ghost" data-action="dm-user" data-id="'+a.seller_id+'" data-name="'+esc(a.seller?a.seller.username:"")+'">DM</button>'+
+            '<button class="btn ghost" data-action="report" data-ad="'+a.id+'" data-user="'+a.seller_id+'">Denunciar</button></span>')+
+    "</div></article>";
+}
+async function renderFeed(){
+  $("#app").innerHTML = '<div class="spin"></div>'+footerHtml("feed");
+  try{ await loadFeed(); }catch(e){ fail(e,"Erro ao carregar o feed"); }
+  const side = sideOf(S.profile);
+  const pills = S.area==="exibicao"
+    ? '<div class="pills">'+SUBTABS[side].map(t=>
+        '<button class="pill'+(S.subtab===t[0]?" on":"")+'" data-action="subtab" data-sub="'+t[0]+'">'+esc(t[1])+"</button>").join("")+"</div>"+
+      '<p class="muted small">Você escolheu ver '+side+": somente "+SUBTABS[side].map(t=>t[1]).join(", ")+
+      ". Novinhas e Novinhos são somente adultos maiores de 18 anos.</p>"
+    : "";
+  const items = S.area==="goonerstore"
+    ? (S.ads.length ? S.ads.map(adHtml).join("") : '<section class="card empty">Nenhum anúncio ainda.<br>Seja a primeira pessoa a anunciar na vitrine.</section>')
+    : (S.posts.length ? S.posts.map(postHtml).join("") : '<section class="card empty">Nada por aqui ainda.<br>Faça a primeira publicação desta área.</section>');
+  $("#app").innerHTML =
+    "<h2>"+esc(AREAS[S.area].nome)+"</h2><p class='muted'>"+esc(AREAS[S.area].desc)+"</p>"+
+    pills + composerHtml() + rankingHtml() + items + footerHtml("feed");
+  applyAppearance();
+}
+async function uploadMedia(file, area){
+  if(!file) return null;
+  const ext = (file.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const path = S.user.id+"/"+area+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+ext;
+  const {error} = await sb.storage.from(BUCKET).upload(path, file, {contentType:file.type});
+  if(error) throw error;
+  const type = file.type.startsWith("video/") ? "video" : file.type.startsWith("audio/") ? "audio" : "image";
+  return {path, type};
+}
+/* ---------------- Temas, tour e modais ---------------- */
+function closeOverlay(){ $("#overlay").innerHTML=""; }
+function openTemas(){
+  const tema = (area,icon,label)=>'<button class="tema'+(S.area===area && S.view==="feed"?" on":"")+'" data-action="tema" data-area="'+area+'">'+ICONS[icon]+"<span>"+label+"</span></button>";
+  $("#overlay").innerHTML = '<div class="sheet-wrap" data-action="overlay-bg"><div class="sheet">'+
+    '<div class="row spread"><h2 style="margin:0">Temas</h2><button class="btn ghost" data-action="close-overlay">Fechar</button></div>'+
+    '<div class="temas-grid">'+
+    tema("exibicao","olho","Exibição")+tema("desabafo","lua","Desabafo")+
+    tema("goonerzinhos","coroa","Goonerzinhos")+tema("goonerstore","estrela","GoonerStore")+
+    '<button class="tema" data-action="nav" data-view="pontos">'+ICONS.diamante+"<span>Pontos</span></button>"+
+    (S.profile && S.profile.is_admin
+      ? '<button class="tema" data-action="nav" data-view="adm">'+ICONS.coroa+"<span>Adm</span></button>" : "")+
+    "</div></div></div>";
+}
+const TOUR = [
+  ["Temas","Toque em Temas no rodapé para trocar de área: Exibição, Desabafo, Goonerzinhos e GoonerStore. O feed da área escolhida é o seu lobby principal."],
+  ["DM","Em DM ficam suas conversas. A primeira mensagem chega como solicitação: a outra pessoa aceita ou recusa antes de conversar."],
+  ["Perfil","Em Perfil você edita foto, apelido, bio e quem quer ver. Seu email nunca aparece para ninguém."],
+  ["Regras","As regras da casa e o suporte ficam aqui no rodapé, fora do feed. Vamos abrir para você saber onde está."]
+];
+function startTour(){ S.tourStep = 0; renderTour(); }
+function renderTour(){
+  const [title,text] = TOUR[S.tourStep];
+  const last = S.tourStep === TOUR.length-1;
+  $("#overlay").innerHTML = '<div class="sheet-wrap"><div class="sheet">'+
+    '<p class="kicker">Tour de boas-vindas · '+(S.tourStep+1)+" de "+TOUR.length+"</p>"+
+    "<h2>"+esc(title)+"</h2><p class='muted'>"+esc(text)+"</p>"+
+    '<button class="btn block" data-action="tour-next">'+(last?"Abrir as Regras":"Próximo")+"</button>"+
+    '<button class="btn ghost block" style="margin-top:10px" data-action="tour-skip">Pular tour</button>'+
+    "</div></div>";
+}
+function openDmRequest(userId, name){
+  $("#overlay").innerHTML = '<div class="sheet-wrap" data-action="overlay-bg"><div class="sheet">'+
+    "<h2>Chamar @"+esc(name||"usuário")+" na DM</h2>"+
+    '<p class="muted">A primeira mensagem vai como <strong>solicitação</strong>. A conversa só abre se a pessoa aceitar.</p>'+
+    '<label for="dm-first">Primeira mensagem</label><textarea id="dm-first" maxlength="500" placeholder="Oi! Posso conversar com você?"></textarea>'+
+    '<button class="btn block" data-action="send-dm-request" data-id="'+userId+'">Enviar solicitação</button>'+
+    '<button class="btn ghost block" style="margin-top:10px" data-action="close-overlay">Cancelar</button></div></div>';
+}
+function openReport(dataset){
+  const reasons = [["menor_de_idade_suspeita","Suspeita de menor de idade"],["sem_consentimento","Conteúdo sem consentimento / vazamento"],
+    ["deepfake_ia","Deepfake ou IA com pessoa real"],["assedio","Assédio"],["spam","Spam"],["golpe","Golpe"],
+    ["conteudo_fora_da_area","Conteúdo fora da área"],["outro","Outro motivo"]];
+  $("#overlay").innerHTML = '<div class="sheet-wrap" data-action="overlay-bg"><div class="sheet">'+
+    "<h2>Denunciar</h2><p class='muted'>A denúncia vai direto para a moderação. Post denunciado pode sair do feed até a revisão.</p>"+
+    '<label for="report-reason">Motivo</label><select id="report-reason">'+
+    reasons.map(r=>'<option value="'+r[0]+'">'+esc(r[1])+"</option>").join("")+"</select>"+
+    '<label for="report-details">Detalhes (opcional)</label><textarea id="report-details" maxlength="2000"></textarea>'+
+    '<button class="btn block" data-action="send-report" data-post="'+esc(dataset.post||"")+'" data-ad="'+esc(dataset.ad||"")+'" data-user="'+esc(dataset.user||"")+'">Enviar denúncia</button>'+
+    '<button class="btn ghost block" style="margin-top:10px" data-action="close-overlay">Cancelar</button></div></div>';
+}
+
+/* ---------------- DM ---------------- */
+async function loadConversations(){
+  const {data,error} = await sb.from("dm_conversations").select("*")
+    .or("requester_id.eq."+S.user.id+",recipient_id.eq."+S.user.id)
+    .order("updated_at",{ascending:false}).limit(80);
+  if(error) throw error;
+  S.conversations = data||[];
+  const ids = [...new Set(S.conversations.map(c=>c.requester_id===S.user.id?c.recipient_id:c.requester_id))];
+  if(ids.length){
+    const {data:ps} = await sb.from("profiles").select("id,username,avatar_path,is_admin").in("id",ids);
+    (ps||[]).forEach(p=>S.profiles[p.id]=p);
+    await Promise.all((ps||[]).map(async p=>{ if(p.avatar_path) p._avatar = await signedUrl(p.avatar_path); }));
+  }
+}
+async function renderDm(){
+  $("#app").innerHTML = '<div class="spin"></div>'+footerHtml("dm");
+  try{ await loadConversations(); }catch(e){ fail(e,"Erro ao carregar conversas"); }
+  if(S.chat){
+    const c = S.chat;
+    const otherId = c.requester_id===S.user.id ? c.recipient_id : c.requester_id;
+    const other = S.profiles[otherId] || {};
+    const {data:msgs,error} = await sb.from("dm_messages").select("*")
+      .eq("conversation_id",c.id).order("created_at",{ascending:true}).limit(200);
+    if(error) fail(error,"Erro ao carregar mensagens");
+    S.messages = msgs||[];
+    const initial = c.initial_message
+      ? '<div class="msg-row'+(c.requester_id===S.user.id?" me":"")+'"><div class="bubble">'+esc(c.initial_message)+"</div></div>" : "";
+    const bubbles = S.messages.map(m=>
+      '<div class="msg-row'+(m.sender_id===S.user.id?" me":"")+'"><div class="bubble">'+esc(m.body||"[mídia]")+
+      '<div class="small" style="opacity:.75">'+when(m.created_at)+"</div></div></div>").join("");
+    let foot = "";
+    if(c.status==="pending" && c.recipient_id===S.user.id)
+      foot = '<div class="row"><button class="btn green" data-action="dm-accept" data-id="'+c.id+'">Aceitar conversa</button>'+
+             '<button class="btn danger" data-action="dm-block" data-id="'+c.id+'">Recusar e bloquear</button></div>';
+    else if(c.status==="pending")
+      foot = '<p class="muted">Solicitação enviada. Aguardando @'+esc(other.username||"")+" aceitar.</p>";
+    else if(c.status==="blocked")
+      foot = '<p class="muted">Conversa bloqueada.</p>';
+    else
+      foot = '<div class="chatbox"><input id="chat-input" maxlength="2000" placeholder="Mensagem para @'+esc(other.username||"")+'">'+
+             '<button class="btn" data-action="send-message" data-id="'+c.id+'">Enviar</button></div>';
+    $("#app").innerHTML =
+      '<div class="row spread"><button class="btn ghost" data-action="dm-back">← Conversas</button>'+
+      '<button class="row" data-action="open-profile" data-id="'+otherId+'">'+avatarHtml(other,true)+"<strong>@"+esc(other.username||"usuário")+"</strong></button>"+
+      (c.status==="accepted" ? '<button class="btn danger" data-action="dm-block" data-id="'+c.id+'">Bloquear</button>' : "")+"</div>"+
+      '<section class="card" style="margin-top:16px">'+initial+bubbles+
+      (S.messages.length||initial ? "" : '<p class="muted">Nenhuma mensagem ainda.</p>')+"</section>"+foot+footerHtml("dm");
+    applyAppearance(); return;
+  }
+  const items = S.conversations.length ? S.conversations.map(c=>{
+    const otherId = c.requester_id===S.user.id ? c.recipient_id : c.requester_id;
+    const other = S.profiles[otherId] || {};
+    const tag = c.status==="pending"
+      ? (c.recipient_id===S.user.id ? '<span class="badge green">Solicitação nova</span>' : '<span class="badge">Aguardando aceite</span>')
+      : c.status==="blocked" ? '<span class="badge pink">Bloqueada</span>' : "";
+    return '<button class="list-item" data-action="open-chat" data-id="'+c.id+'">'+avatarHtml(other,true)+
+      '<span style="flex:1"><strong>@'+esc(other.username||"usuário")+"</strong> "+tag+
+      '<br><span class="muted small">'+esc(c.initial_message||"Conversa")+"</span></span>"+
+      '<span class="muted small">'+when(c.updated_at)+"</span></button>";
+  }).join("") : '<section class="card empty">Nenhuma conversa ainda.<br>Chame alguém na DM direto de uma publicação.</section>';
+  $("#app").innerHTML = "<h2>DM</h2><p class='muted'>Primeira mensagem é solicitação: só conversa depois do aceite.</p>"+items+footerHtml("dm");
+  applyAppearance();
+}
+
+/* ---------------- Perfil, pontos e regras ---------------- */
+async function renderProfile(otherId){
+  $("#app").innerHTML = '<div class="spin"></div>'+footerHtml("perfil");
+  const id = otherId || S.user.id;
+  const mine = id===S.user.id;
+  let p = mine ? S.profile : null;
+  if(!mine){
+    const {data,error} = await sb.from("profiles").select("*").eq("id",id).maybeSingle();
+    if(error || !data){ toast("Perfil não encontrado.",true); S.view="feed"; return render(); }
+    p = data;
+  }
+  if(p.avatar_path) p._avatar = await signedUrl(p.avatar_path);
+  const {data:posts} = await sb.from("posts")
+    .select("*, author:profiles!author_id(id,username,avatar_path,is_admin)")
+    .eq("author_id",id).eq("status","published").order("created_at",{ascending:false}).limit(40);
+  const myPosts = posts||[]; await hydrateMedia(myPosts,"media_path");
+  const {data:bal} = await sb.from("coin_balances").select("balance").eq("user_id",id).maybeSingle();
+  const balance = bal ? bal.balance : 0;
+  const choiceIdx = CHOICES.findIndex(c=>c[0]===p.i_am && c[1]===p.want_to_see);
+  const choices = CHOICES.map((c,i)=>
+    '<button type="button" class="choice'+((S.profileChoice ?? choiceIdx)===i?" on":"")+'" data-action="profile-choice" data-i="'+i+'"><span class="dot"></span>'+esc(c[2])+"</button>").join("");
+  const edit = mine ?
+    '<label for="pf-username">Nome de usuário / apelido</label><input id="pf-username" maxlength="30" value="'+esc(p.username)+'">'+
+    '<label for="pf-title">Título</label><input id="pf-title" maxlength="80" value="'+esc(p.title||"")+'" placeholder="Ex.: Dono do Quartinho">'+
+    '<label for="pf-bio">Bio</label><textarea id="pf-bio" maxlength="500" placeholder="Conte um pouco de você">'+esc(p.bio||"")+"</textarea>"+
+    "<label>Minha escolha de cadastro</label>"+choices+
+    '<label class="file-label">Trocar foto de perfil<input type="file" id="pf-avatar" accept="image/*"></label>'+
+    '<button class="btn block" data-action="save-profile">Salvar perfil</button>'+
+    '<label for="pf-pass">Nova senha (opcional)</label><input id="pf-pass" type="password" autocomplete="new-password" placeholder="Deixe vazio para manter">'+
+    '<button class="btn ghost block" data-action="change-pass">Trocar senha</button>'+
+    '<button class="btn danger block" style="margin-top:12px" data-action="sign-out">Sair da conta</button>'
+    : '<div class="row"><button class="btn" data-action="dm-user" data-id="'+p.id+'" data-name="'+esc(p.username)+'">Chamar na DM</button>'+
+      '<button class="btn ghost" data-action="report" data-user="'+p.id+'">Denunciar perfil</button></div>';
+  $("#app").innerHTML =
+    '<section class="card"><div class="row">'+avatarHtml(p)+
+    '<div><h2 style="margin:0">@'+esc(p.username)+"</h2>"+
+    '<div class="muted" style="color:var(--green);font-weight:700">'+esc(choiceLabel(p))+"</div>"+
+    (p.is_admin ? '<span class="badge">♛ Administrador</span>' : "")+
+    '<div class="muted small">Perfil aberto para logados +18 · '+balance+" Leitadas</div></div></div>"+
+    (p.title ? "<p><strong>"+esc(p.title)+"</strong></p>" : "")+
+    (p.bio ? '<p class="muted" style="overflow-wrap:anywhere">'+esc(p.bio)+"</p>" : "")+
+    (mine ? '<label>Email (não pode ser alterado, só você vê)</label><input value="'+esc(S.user.email)+'" disabled>'+
+      '<p class="muted small">O email fica restrito à tua conta e nunca aparece publicamente no perfil.</p>' : "")+
+    edit+"</section>"+
+    "<h3>Publicações de @"+esc(p.username)+"</h3>"+
+    (myPosts.length ? myPosts.map(postHtml).join("") : '<section class="card empty">Nenhuma publicação ainda.</section>')+
+    footerHtml("perfil");
+  applyAppearance();
+}
+async function renderPontos(){
+  $("#app").innerHTML = '<div class="spin"></div>'+footerHtml("temas");
+  const {data:bal} = await sb.from("coin_balances").select("balance").eq("user_id",S.user.id).maybeSingle();
+  const {data:ledger} = await sb.from("coin_ledger").select("*").eq("user_id",S.user.id)
+    .order("created_at",{ascending:false}).limit(50);
+  S.balance = bal ? bal.balance : 0; S.ledger = ledger||[];
+  const rows = S.ledger.length ? S.ledger.map(l=>
+    "<tr><td>"+when(l.created_at)+"</td><td>"+esc(l.note||l.reason)+"</td><td><strong>"+
+    (l.amount>0?"+":"")+l.amount+"</strong></td></tr>").join("")
+    : '<tr><td colspan="3" class="muted">Nenhum lançamento ainda.</td></tr>';
+  $("#app").innerHTML = "<h2>Pontos</h2>"+
+    '<section class="card" style="text-align:center"><p class="kicker">Seu saldo</p>'+
+    '<div style="font-size:52px;font-weight:900">'+S.balance+'</div><p class="muted">Leitadas, os pontos da brincadeira.<br>Sem valor em dinheiro, sem conversão e sem saque.</p></section>'+
+    '<section class="card"><h3>Extrato</h3><table><tr><th>Quando</th><th>Motivo</th><th>Pontos</th></tr>'+rows+"</table></section>"+
+    footerHtml("temas");
+  applyAppearance();
+}
+function renderRegras(){
+  const rule = (t,d)=>'<section class="card"><h3>'+t+'</h3><p class="muted" style="margin:0">'+d+"</p></section>";
+  $("#app").innerHTML = "<h2>Regras da casa</h2>"+
+    '<p class="muted">Suporte e regras ficam aqui, no ícone do rodapé, fora do feed.</p>'+
+    rule("Somente adultos +18","Cadastro só para maiores de 18 anos. Novinhas e Novinhos são somente adultos. Suspeita de menor de idade é denúncia grave e banimento imediato.")+
+    rule("Só conteúdo seu, com consentimento","Publique somente o seu próprio conteúdo íntimo, com consentimento de todas as pessoas que aparecem. Vazamento e conteúdo de terceiros sem consentimento são proibidos.")+
+    rule("Sem IA e sem deepfake","Proibido conteúdo íntimo gerado ou editado por IA com pessoa real, deepfake e troca de rosto, mesmo com acordo na entrada.")+
+    rule("Cada publicação na sua área","Exibição, Desabafo, Goonerzinhos e GoonerStore são separados. Publicação só com curtidas e comentários, sem repost e sem compartilhamento.")+
+    rule("DM com respeito","A primeira mensagem é solicitação e só vira conversa com aceite. Assédio, coerção e golpe geram bloqueio, denúncia e banimento.")+
+    rule("GoonerStore sem pagamento pela plataforma","A loja é vitrine de interesse. Leitada é só ponto da brincadeira, sem dinheiro, conversão ou saque. Qualquer pagamento é combinado e feito diretamente entre os participantes, fora da plataforma, que não recebe, guarda, repassa nem garante valores. Não publique chave Pix em anúncios.")+
+    rule("Proibido","Menor de idade, animais, violência, ilegalidade, golpe, coerção (inclusive em Findom) e qualquer conteúdo sem consentimento.")+
+    rule("Moderação","Para proteger a comunidade, a moderação pode revisar publicações, comentários e conversas em caso de denúncia, golpe ou risco, remover conteúdo e banir contas. Senhas nunca são visíveis, nem para administradores.")+
+    rule("Suporte","Precisa de ajuda? Denuncie direto na publicação, no anúncio ou no perfil, ou chame a administração na DM. Email e senha continuam privados, nunca públicos.")+
+    footerHtml("regras");
+  applyAppearance();
+}
+/* ---------------- Adm (somente is_admin) ---------------- */
+async function admLog(action, targetType, targetId, details){
+  try{ await sb.from("admin_access_log").insert({admin_id:S.user.id, action,
+    target_type:targetType||null, target_id:targetId?String(targetId):null, details:details||{}}); }catch(e){}
+}
+async function renderAdm(){
+  if(!S.profile.is_admin){ S.view="feed"; return render(); }
+  $("#app").innerHTML = '<div class="spin"></div>'+footerHtml("temas");
+  const tabs = [["usuarios","Usuários"],["posts","Publicações"],["conversas","Conversas"],
+    ["denuncias","Denúncias"],["midias","Mídias"],["aparencia","Aparência"],["lancamento","Lançamento"]];
+  let body = "";
+  try{
+    if(S.admTab==="usuarios"){
+      const {data} = await sb.from("profiles").select("*").order("created_at",{ascending:false}).limit(200);
+      body = (data||[]).map(p=>'<div class="list-item"><div style="flex:1"><strong>@'+esc(p.username)+"</strong> "+
+        (p.is_admin?'<span class="badge">Administrador</span>':"")+(p.banned?' <span class="badge pink">Banido</span>':"")+
+        '<br><span class="muted small">'+esc(choiceLabel(p))+" · desde "+when(p.created_at)+"</span></div>"+
+        (p.id===S.user.id ? '<span class="muted small">Você</span>' :
+          '<span class="row"><button class="btn ghost" data-action="adm-toggle-admin" data-id="'+p.id+'" data-v="'+(!p.is_admin)+'">'+(p.is_admin?"Tirar adm":"Tornar adm")+"</button>"+
+          '<button class="btn '+(p.banned?"green":"danger")+'" data-action="adm-ban" data-id="'+p.id+'" data-v="'+(!p.banned)+'">'+(p.banned?"Desbanir":"Banir")+"</button></span>")+
+        "</div>").join("") || '<p class="muted">Nenhum usuário.</p>';
+      body = '<p class="muted small">Emails e senhas ficam no Supabase Auth e nunca aparecem aqui.</p>'+body;
+    }
+    else if(S.admTab==="posts"){
+      const {data} = await sb.from("posts")
+        .select("*, author:profiles!author_id(id,username,avatar_path,is_admin)")
+        .order("created_at",{ascending:false}).limit(100);
+      const posts = data||[]; await hydrateMedia(posts,"media_path");
+      body = posts.map(p=>'<article class="card"><div class="row spread"><span><strong>@'+esc(p.author?p.author.username:"?")+
+        '</strong> <span class="muted small">'+esc(AREAS[p.area]?AREAS[p.area].nome:p.area)+(p.subtab?" · "+esc(p.subtab):"")+" · "+when(p.created_at)+"</span> "+
+        '<span class="badge'+(p.status==="published"?" green":" pink")+'">'+esc(p.status)+"</span></span>"+
+        '<span class="row">'+(p.status==="published"
+          ? '<button class="btn ghost" data-action="adm-post-status" data-id="'+p.id+'" data-v="hidden">Ocultar</button>'
+          : '<button class="btn green" data-action="adm-post-status" data-id="'+p.id+'" data-v="published">Restaurar</button>')+
+        '<button class="btn danger" data-action="adm-post-status" data-id="'+p.id+'" data-v="removed">Remover</button></span></div>'+
+        (p.caption?'<p style="overflow-wrap:anywhere">'+esc(p.caption)+"</p>":"")+mediaHtml(p)+"</article>").join("")
+        || '<p class="muted">Nenhuma publicação.</p>';
+    }
+    else if(S.admTab==="conversas"){
+      const {data} = await sb.from("dm_conversations").select("*").order("updated_at",{ascending:false}).limit(100);
+      const convs = data||[];
+      const ids = [...new Set(convs.flatMap(c=>[c.requester_id,c.recipient_id]))];
+      const map = {};
+      if(ids.length){
+        const {data:ps} = await sb.from("profiles").select("id,username").in("id",ids);
+        (ps||[]).forEach(p=>map[p.id]=p.username);
+      }
+      body = '<p class="muted small">Leitura para moderação de denúncias, golpes e riscos.</p>'+
+        (convs.map(c=>'<div class="list-item"><div style="flex:1"><strong>@'+esc(map[c.requester_id]||"?")+" → @"+esc(map[c.recipient_id]||"?")+
+          '</strong> <span class="badge">'+esc(c.status)+'</span><br><span class="muted small">'+esc(c.initial_message||"")+" · "+when(c.updated_at)+"</span></div>"+
+          '<button class="btn ghost" data-action="adm-read-chat" data-id="'+c.id+'">Ler</button></div>').join("")
+          || '<p class="muted">Nenhuma conversa.</p>')+'<div id="adm-chat"></div>';
+    }
+    else if(S.admTab==="denuncias"){
+      const {data} = await sb.from("reports").select("*").order("created_at",{ascending:false}).limit(100);
+      body = (data||[]).map(r=>'<article class="card"><div class="row spread"><span><strong>'+esc(r.reason.replaceAll("_"," "))+
+        '</strong> <span class="badge'+(r.status==="open"?" pink":" green")+'">'+esc(r.status)+'</span><br><span class="muted small">'+when(r.created_at)+"</span></span>"+
+        (r.status==="open"||r.status==="reviewing"
+          ? '<span class="row"><button class="btn green" data-action="adm-report" data-id="'+r.id+'" data-v="resolved">Resolver</button>'+
+            '<button class="btn ghost" data-action="adm-report" data-id="'+r.id+'" data-v="dismissed">Descartar</button></span>' : "")+
+        "</div>"+(r.details?'<p class="muted" style="overflow-wrap:anywhere">'+esc(r.details)+"</p>":"")+
+        '<p class="muted small">Post: '+esc(r.post_id||"-")+" · Anúncio: "+esc(r.store_ad_id||"-")+" · Usuário denunciado: "+esc(r.reported_user_id||"-")+"</p></article>").join("")
+        || '<p class="muted">Nenhuma denúncia. Casa em paz.</p>';
+    }
+    else if(S.admTab==="midias"){
+      const {data:folders,error} = await sb.storage.from(BUCKET).list("",{limit:200});
+      if(error) throw error;
+      let files = [];
+      for(const f of (folders||[])){
+        if(f.id){ files.push(f.name); continue; }
+        const {data:sub} = await sb.storage.from(BUCKET).list(f.name,{limit:200});
+        for(const s of (sub||[])){
+          if(s.id){ files.push(f.name+"/"+s.name); continue; }
+          const {data:sub2} = await sb.storage.from(BUCKET).list(f.name+"/"+s.name,{limit:200});
+          (sub2||[]).forEach(x=>{ if(x.id) files.push(f.name+"/"+s.name+"/"+x.name); });
+        }
+      }
+      body = '<p class="muted small">Banco de mídias privado ('+esc(BUCKET)+"): "+files.length+" arquivo(s). Exibição por link assinado temporário.</p>"+
+        (files.slice(0,200).map(path=>'<div class="list-item"><code style="flex:1">'+esc(path)+"</code>"+
+          '<button class="btn ghost" data-action="adm-media-view" data-path="'+esc(path)+'">Ver</button>'+
+          '<button class="btn danger" data-action="adm-media-del" data-path="'+esc(path)+'">Apagar</button></div>').join("")
+          || '<p class="muted">Nenhuma mídia enviada ainda.</p>')+'<div id="adm-media-preview"></div>';
+    }
+    else if(S.admTab==="aparencia"){
+      await loadAppearance();
+      const keys = [["appearance.app","Aplicativo todo"],["appearance.area.exibicao","Área Exibição"],
+        ["appearance.area.desabafo","Área Desabafo"],["appearance.area.goonerzinhos","Área Goonerzinhos"],
+        ["appearance.area.goonerstore","Área GoonerStore"],["appearance.area.dm","DM"],
+        ["appearance.area.perfil","Perfil"],["appearance.area.regras","Regras"],
+        ["appearance.text_boxes","Caixas de texto e cards"]];
+      body = '<p class="muted">Troque o fundo do aplicativo todo, de cada área e das caixas de texto. Use cor, gradiente pronto ou imagem enviada. Vale para todos os usuários.</p>'+
+        keys.map(([key,label])=>{
+          const v = S.appearance[key]||{};
+          const bg = v.background||"#12071f";
+          const isColor = /^#[0-9a-f]{6}$/i.test(bg);
+          return '<section class="card" id="ap-'+key.replaceAll(".","-")+'"><h3>'+esc(label)+'</h3>'+
+          '<div style="height:64px;border-radius:14px;border:1px solid var(--line);background:'+esc(isColor||bg.startsWith("linear-gradient")?bg:"#24103d")+'"></div>'+
+          '<div class="grid2"><div><label>Cor de fundo</label><input type="color" class="ap-color" value="'+(isColor?bg:"#12071f")+'" style="padding:4px"></div>'+
+          '<div><label>Gradiente pronto</label><select class="ap-gradient"><option value="">Sem gradiente</option>'+
+          '<option value="linear-gradient(160deg,#2b0a4a,#12071f)">Roxo noite</option>'+
+          '<option value="linear-gradient(160deg,#4a0a2e,#16071f)">Rosa escuro</option>'+
+          '<option value="linear-gradient(160deg,#0a2e4a,#0d0518)">Azul profundo</option>'+
+          '<option value="linear-gradient(160deg,#3a2a05,#141005)">Dourado escuro</option></select></div></div>'+
+          '<label>Fundo dos cards</label><input type="color" class="ap-card" value="'+(/^#[0-9a-f]{6}$/i.test(v.card_background||v.background||"")?(v.card_background||v.background):"#24103d")+'" style="padding:4px">'+
+          '<label>Cor de destaque</label><input type="color" class="ap-accent" value="'+(/^#[0-9a-f]{6}$/i.test(v.accent||"")?v.accent:"#ff2e88")+'" style="padding:4px">'+
+          '<label class="file-label">Ou enviar imagem de fundo<input type="file" class="ap-file" accept="image/*"></label>'+
+          '<div class="row"><button class="btn" data-action="adm-appearance-save" data-key="'+key+'">Aplicar para todos</button>'+
+          '<button class="btn ghost" data-action="adm-appearance-reset" data-key="'+key+'">Voltar ao padrão</button></div></section>';
+        }).join("");
+    }
+    else if(S.admTab==="lancamento"){
+      const counts = {};
+      for(const t of ["profiles","posts","store_ads","reports","dm_conversations"]){
+        const {count} = await sb.from(t).select("*",{count:"exact",head:true});
+        counts[t] = count ?? 0;
+      }
+      body = '<section class="card"><h3>Estado do lançamento</h3><table>'+
+        "<tr><td>Usuários cadastrados</td><td><strong>"+counts.profiles+"</strong></td></tr>"+
+        "<tr><td>Publicações</td><td><strong>"+counts.posts+"</strong></td></tr>"+
+        "<tr><td>Anúncios na GoonerStore</td><td><strong>"+counts.store_ads+"</strong></td></tr>"+
+        "<tr><td>Conversas de DM</td><td><strong>"+counts.dm_conversations+"</strong></td></tr>"+
+        "<tr><td>Denúncias</td><td><strong>"+counts.reports+"</strong></td></tr></table></section>"+
+        '<section class="card"><h3>Hospedagem</h3><p class="muted">Site estático no GitHub Pages, banco, login e mídias no Supabase. Sem pagamento pela plataforma por enquanto.</p>'+
+        '<p>Repositório: <a href="'+REPO_URL+'" target="_blank" rel="noopener">Quartinho-da-Diversao/Quartinho-Gostoso</a><br>'+
+        'Supabase: <code>'+esc(SUPABASE_URL)+"</code></p>"+
+        '<p class="muted small">Antes de abrir ao público: confira os termos do Supabase e do GitHub sobre conteúdo adulto e mantenha somente maiores de 18 anos, conteúdo próprio e consentimento.</p></section>';
+    }
+  }catch(e){ fail(e,"Erro no painel adm"); body = '<p class="muted">Não foi possível carregar esta aba.</p>'; }
+  $("#app").innerHTML = "<h2>Adm</h2><p class='muted'>Área exclusiva do administrador. Os outros jogadores não veem este painel nem o selo.</p>"+
+    '<div class="pills">'+tabs.map(t=>'<button class="pill'+(S.admTab===t[0]?" on":"")+'" data-action="adm-tab" data-tab="'+t[0]+'">'+t[1]+"</button>").join("")+"</div>"+
+    body+footerHtml("temas");
+  applyAppearance();
+}
+
+/* ---------------- Navegação e ações ---------------- */
+async function render(){
+  closeOverlay();
+  if(S.view==="feed") return renderFeed();
+  if(S.view==="dm") return renderDm();
+  if(S.view==="perfil") return renderProfile();
+  if(S.view==="regras"){ renderRegras(); return; }
+  if(S.view==="pontos") return renderPontos();
+  if(S.view==="adm") return renderAdm();
+  return renderFeed();
+}
+document.addEventListener("click", async ev=>{
+  const el = ev.target.closest("[data-action]");
+  if(!el) return;
+  const a = el.dataset.action;
+  try{
+    if(a==="save-key") saveKey();
+    else if(a==="auth-mode"){ S.authMode = el.dataset.mode; renderAuth(); }
+    else if(a==="choice"){ S.choice = Number(el.dataset.i); S.profile ? renderCompleteProfile() : renderAuth(); }
+    else if(a==="auth-submit") await authSubmit(el);
+    else if(a==="reset-pass"){
+      ev.preventDefault();
+      const email = $("#auth-email").value.trim();
+      if(!email) return toast("Digite seu email primeiro.",true);
+      const {error} = await sb.auth.resetPasswordForEmail(email);
+      if(error) throw error;
+      toast("Link de recuperação enviado para o seu email.");
+    }
+    else if(a==="complete-profile"){
+      const username = $("#cp-username").value.trim();
+      if(!/^[A-Za-z0-9_]{3,30}$/.test(username)) return toast("Usuário deve ter 3 a 30 letras, números ou _.",true);
+      if(!$("#cp-adult").checked) return toast("Confirme que você é maior de 18 anos.",true);
+      const [i_am,want] = CHOICES[S.choice];
+      const {data,error} = await sb.from("profiles").insert({id:S.user.id,username,i_am,
+        want_to_see:want,is_adult:true,age_confirmed_at:new Date().toISOString()}).select().single();
+      if(error) throw error;
+      S.profile = data; await afterLogin();
+    }
+    else if(a==="sign-out"){ await sb.auth.signOut(); S.user=null; S.profile=null; S.chat=null; renderAuth(); }
+    else if(a==="nav"){
+      const v = el.dataset.view;
+      if(v==="temas"){ openTemas(); return; }
+      S.view = v; if(v!=="dm") S.chat = null;
+      await render();
+    }
+    else if(a==="tema"){
+      S.area = el.dataset.area; localStorage.setItem("qd_area", S.area);
+      S.view = "feed"; await render();
+    }
+    else if(a==="subtab"){ S.subtab = el.dataset.sub; await renderFeed(); }
+    else if(a==="close-overlay") closeOverlay();
+    else if(a==="overlay-bg"){ if(ev.target===el) closeOverlay(); }
+    else if(a==="tour-next"){
+      if(S.tourStep < TOUR.length-1){ S.tourStep++; renderTour(); }
+      else{
+        localStorage.setItem("qd_tour_"+S.user.id,"1"); S.tourStep=null; closeOverlay();
+        S.view="regras"; await render();
+      }
+    }
+    else if(a==="tour-skip"){
+      localStorage.setItem("qd_tour_"+S.user.id,"1"); S.tourStep=null; closeOverlay();
+    }
+    else if(a==="create-post"){
+      const caption = $("#post-caption").value.trim();
+      const file = $("#post-file").files[0];
+      if(!caption && !file) return toast("Escreva algo ou adicione uma mídia.",true);
+      el.disabled = true;
+      const media = await uploadMedia(file, S.area);
+      const {error} = await sb.from("posts").insert({author_id:S.user.id, area:S.area,
+        subtab:S.area==="exibicao"?S.subtab:null, caption:caption||null,
+        media_path:media?media.path:null, media_type:media?media.type:null});
+      if(error) throw error;
+      toast("Publicado em "+AREAS[S.area].nome+".");
+      await renderFeed();
+    }
+    else if(a==="create-ad"){
+      const title = $("#ad-title").value.trim();
+      if(title.length<3) return toast("Dê um título ao anúncio.",true);
+      const priceRaw = $("#ad-price").value.trim().replace(/\./g,"").replace(",",".");
+      const price = priceRaw ? Math.round(parseFloat(priceRaw)*100) : null;
+      if(priceRaw && (isNaN(price)||price<0)) return toast("Preço inválido.",true);
+      el.disabled = true;
+      const media = await uploadMedia($("#ad-file").files[0], "goonerstore");
+      const {error} = await sb.from("store_ads").insert({seller_id:S.user.id,title,
+        description:$("#ad-desc").value.trim()||null, category:$("#ad-cat").value.trim()||null,
+        price_cents:price, media_path:media?media.path:null});
+      if(error) throw error;
+      toast("Anúncio publicado na GoonerStore.");
+      await renderFeed();
+    }
+    else if(a==="interest"){
+      const {error} = await sb.from("product_interests")
+        .insert({store_ad_id:el.dataset.id, interested_user_id:S.user.id});
+      if(error && error.code!=="23505") throw error;
+      toast(error ? "Você já demonstrou interesse neste anúncio." : "Interesse registrado. Chame o anunciante na DM para combinar direto, fora da plataforma.");
+    }
+    else if(a==="delete-post" || a==="delete-ad"){
+      const table = a==="delete-post" ? "posts" : "store_ads";
+      const {error} = await sb.from(table).delete().eq("id",el.dataset.id);
+      if(error) throw error;
+      toast("Apagado."); await render();
+    }
+    else if(a==="like"){
+      const id = el.dataset.id;
+      if(S.likes.has(id)){
+        const {error} = await sb.from("post_likes").delete().eq("post_id",id).eq("user_id",S.user.id);
+        if(error) throw error;
+      }else{
+        const {error} = await sb.from("post_likes").insert({post_id:id,user_id:S.user.id});
+        if(error) throw error;
+      }
+      await render();
+    }
+    else if(a==="toggle-comments"){
+      const id = el.dataset.id;
+      if(S.openComments.has(id)) S.openComments.delete(id);
+      else{
+        S.openComments.add(id);
+        if(!S.comments[id]){
+          const {data,error} = await sb.from("post_comments")
+            .select("*, author:profiles!author_id(id,username,avatar_path)")
+            .eq("post_id",id).eq("status","published").order("created_at",{ascending:true}).limit(200);
+          if(error) throw error;
+          S.comments[id] = data||[];
+          await Promise.all(S.comments[id].map(async c=>{
+            if(c.author && c.author.avatar_path) c.author._avatar = await signedUrl(c.author.avatar_path);
+          }));
+        }
+      }
+      await render();
+    }
+    else if(a==="send-comment"){
+      const id = el.dataset.id;
+      const body = $("#comment-input-"+id).value.trim();
+      if(!body) return toast("Escreva o comentário.",true);
+      const {error} = await sb.from("post_comments").insert({post_id:id,author_id:S.user.id,body});
+      if(error) throw error;
+      delete S.comments[id];
+      const {data} = await sb.from("post_comments")
+        .select("*, author:profiles!author_id(id,username,avatar_path)")
+        .eq("post_id",id).eq("status","published").order("created_at",{ascending:true}).limit(200);
+      S.comments[id] = data||[];
+      await render();
+    }
+    else if(a==="open-profile"){ S.view="perfil"; closeOverlay(); await renderProfile(el.dataset.id); }
+    else if(a==="dm-user"){ openDmRequest(el.dataset.id, el.dataset.name); }
+    else if(a==="send-dm-request"){
+      const msg = $("#dm-first").value.trim();
+      if(!msg) return toast("Escreva a primeira mensagem.",true);
+      const {error} = await sb.from("dm_conversations").insert({
+        requester_id:S.user.id, recipient_id:el.dataset.id, initial_message:msg});
+      if(error && error.code!=="23505") throw error;
+      closeOverlay();
+      toast(error ? "Vocês já têm uma conversa. Veja em DM." : "Solicitação enviada. Aguardando aceite.");
+      S.view="dm"; S.chat=null; await render();
+    }
+    else if(a==="report"){ openReport(el.dataset); }
+    else if(a==="send-report"){
+      const row = {reporter_id:S.user.id, reason:$("#report-reason").value,
+        details:$("#report-details").value.trim()||null,
+        reported_user_id:el.dataset.user||null, post_id:el.dataset.post||null,
+        store_ad_id:el.dataset.ad||null};
+      const {error} = await sb.from("reports").insert(row);
+      if(error) throw error;
+      closeOverlay(); toast("Denúncia enviada para a moderação.");
+    }
+    else if(a==="open-chat"){
+      await loadConversations();
+      S.chat = S.conversations.find(c=>c.id===el.dataset.id) || null;
+      await renderDm();
+    }
+    else if(a==="dm-back"){ S.chat=null; await renderDm(); }
+    else if(a==="dm-accept"){
+      const {error} = await sb.from("dm_conversations").update({status:"accepted"}).eq("id",el.dataset.id);
+      if(error) throw error;
+      await loadConversations();
+      S.chat = S.conversations.find(c=>c.id===el.dataset.id);
+      await renderDm();
+    }
+    else if(a==="dm-block"){
+      const {error} = await sb.from("dm_conversations")
+        .update({status:"blocked", blocked_by:S.user.id}).eq("id",el.dataset.id);
+      if(error) throw error;
+      toast("Conversa bloqueada."); S.chat=null; await renderDm();
+    }
+    else if(a==="send-message"){
+      const body = $("#chat-input").value.trim();
+      if(!body) return;
+      const {error} = await sb.from("dm_messages")
+        .insert({conversation_id:el.dataset.id, sender_id:S.user.id, body});
+      if(error) throw error;
+      await sb.from("dm_conversations").update({last_message_at:new Date().toISOString()}).eq("id",el.dataset.id);
+      await renderDm();
+    }
+    else if(a==="profile-choice"){ S.profileChoice = Number(el.dataset.i); await renderProfile(); }
+    else if(a==="save-profile"){
+      const username = $("#pf-username").value.trim();
+      if(!/^[A-Za-z0-9_]{3,30}$/.test(username)) return toast("Usuário deve ter 3 a 30 letras, números ou _.",true);
+      const idx = S.profileChoice ?? CHOICES.findIndex(c=>c[0]===S.profile.i_am && c[1]===S.profile.want_to_see);
+      const [i_am,want] = CHOICES[idx<0?0:idx];
+      let avatarPath = S.profile.avatar_path;
+      const file = $("#pf-avatar").files[0];
+      if(file){ const m = await uploadMedia(file,"perfil"); avatarPath = m.path; }
+      const {data,error} = await sb.from("profiles").update({username,
+        title:$("#pf-title").value.trim()||null, bio:$("#pf-bio").value.trim()||null,
+        i_am, want_to_see:want, avatar_path:avatarPath})
+        .eq("id",S.user.id).select().single();
+      if(error) throw error;
+      S.profile = data; S.profileChoice = undefined;
+      if(!SUBTABS[sideOf(S.profile)].some(t=>t[0]===S.subtab)) S.subtab = SUBTABS[sideOf(S.profile)][0][0];
+      toast("Perfil aberto atualizado.");
+      await renderProfile();
+    }
+    else if(a==="change-pass"){
+      const pass = $("#pf-pass").value;
+      if(pass.length<6) return toast("A nova senha precisa de pelo menos 6 caracteres.",true);
+      const {error} = await sb.auth.updateUser({password:pass});
+      if(error) throw error;
+      toast("Senha trocada.");
+    }
+    else if(a==="adm-tab"){ S.admTab = el.dataset.tab; await renderAdm(); }
+    else if(a==="adm-ban"){
+      const banned = el.dataset.v==="true";
+      const {error} = await sb.from("profiles").update({banned,
+        banned_at:banned?new Date().toISOString():null}).eq("id",el.dataset.id);
+      if(error) throw error;
+      await admLog(banned?"ban":"unban","profile",el.dataset.id);
+      toast(banned?"Usuário banido.":"Usuário desbanido."); await renderAdm();
+    }
+    else if(a==="adm-toggle-admin"){
+      const v = el.dataset.v==="true";
+      const {error} = await sb.from("profiles").update({is_admin:v}).eq("id",el.dataset.id);
+      if(error) throw error;
+      await admLog(v?"grant_admin":"revoke_admin","profile",el.dataset.id);
+      toast(v?"Administrador concedido.":"Administrador removido."); await renderAdm();
+    }
+    else if(a==="adm-post-status"){
+      const {error} = await sb.from("posts").update({status:el.dataset.v, moderated_by:S.user.id})
+        .eq("id",el.dataset.id);
+      if(error) throw error;
+      await admLog("post_"+el.dataset.v,"post",el.dataset.id);
+      toast("Publicação atualizada."); await renderAdm();
+    }
+    else if(a==="adm-report"){
+      const {error} = await sb.from("reports").update({status:el.dataset.v,
+        reviewed_by:S.user.id, reviewed_at:new Date().toISOString()}).eq("id",el.dataset.id);
+      if(error) throw error;
+      await admLog("report_"+el.dataset.v,"report",el.dataset.id);
+      toast("Denúncia atualizada."); await renderAdm();
+    }
+    else if(a==="adm-read-chat"){
+      const {data,error} = await sb.from("dm_messages").select("*")
+        .eq("conversation_id",el.dataset.id).order("created_at",{ascending:true}).limit(300);
+      if(error) throw error;
+      await admLog("read_conversation","dm_conversation",el.dataset.id);
+      const names = {};
+      const {data:ps} = await sb.from("profiles").select("id,username")
+        .in("id",[...new Set((data||[]).map(m=>m.sender_id))]);
+      (ps||[]).forEach(p=>names[p.id]=p.username);
+      $("#adm-chat").innerHTML = '<section class="card"><h3>Conversa (moderação)</h3>'+
+        ((data||[]).map(m=>'<p><strong>@'+esc(names[m.sender_id]||"?")+'</strong> <span class="muted small">'+when(m.created_at)+"</span><br>"+esc(m.body||"[mídia]")+"</p>").join("")
+        || '<p class="muted">Sem mensagens além da solicitação.</p>')+"</section>";
+      $("#adm-chat").scrollIntoView({behavior:"smooth"});
+    }
+    else if(a==="adm-media-view"){
+      const url = await signedUrl(el.dataset.path);
+      $("#adm-media-preview").innerHTML = url
+        ? '<section class="card"><code>'+esc(el.dataset.path)+'</code><img class="post-media" alt="Prévia da mídia" src="'+esc(url)+'"></section>'
+        : '<p class="muted">Não foi possível gerar a prévia.</p>';
+    }
+    else if(a==="adm-media-del"){
+      const {error} = await sb.storage.from(BUCKET).remove([el.dataset.path]);
+      if(error) throw error;
+      await admLog("delete_media","storage",el.dataset.path);
+      toast("Mídia apagada."); await renderAdm();
+    }
+    else if(a==="adm-appearance-save" || a==="adm-appearance-reset"){
+      const key = el.dataset.key;
+      const card = $("#ap-"+key.replaceAll(".","-"));
+      let value;
+      if(a==="adm-appearance-reset"){
+        value = {background_type:"color", background:"#12071f", card_background:"#24103d", accent:"#ff2e88"};
+      }else{
+        const gradient = card.querySelector(".ap-gradient").value;
+        const file = card.querySelector(".ap-file").files[0];
+        let background = gradient || card.querySelector(".ap-color").value;
+        let type = gradient ? "gradient" : "color";
+        if(file){ const m = await uploadMedia(file,"aparencia"); background = m.path; type = "image"; }
+        value = {background_type:type, background,
+          card_background:card.querySelector(".ap-card").value,
+          accent:card.querySelector(".ap-accent").value};
+        if(key==="appearance.text_boxes")
+          value = {background:card.querySelector(".ap-card").value, text:"#ffffff",
+                   border:card.querySelector(".ap-accent").value};
+      }
+      const {error} = await sb.from("platform_settings")
+        .upsert({key, value, updated_by:S.user.id},{onConflict:"key"});
+      if(error) throw error;
+      await admLog("appearance","platform_settings",key,value);
+      await loadAppearance();
+      toast("Aparência aplicada para todos.");
+      await renderAdm();
+    }
+  }catch(e){ fail(e); if(el.disabled) el.disabled=false; }
+});
+document.addEventListener("keydown", ev=>{
+  if(ev.key!=="Enter") return;
+  if(ev.target.id==="chat-input"){ ev.preventDefault(); document.querySelector('[data-action="send-message"]')?.click(); }
+  if(ev.target.id && ev.target.id.startsWith("comment-input-")){
+    ev.preventDefault();
+    document.querySelector('[data-action="send-comment"][data-id="'+ev.target.id.replace("comment-input-","")+'"]')?.click();
+  }
+  if(ev.target.id==="cfg-key") saveKey();
+});
+
+/* ---------------- Início ---------------- */
+(async function init(){
+  const key = SUPABASE_PUBLISHABLE_KEY || localStorage.getItem("qd_supabase_key") || "";
+  if(!key){ renderConfig(); return; }
+  if(!window.supabase){ toast("Não foi possível carregar o Supabase JS. Confira a conexão.",true); renderConfig(); return; }
+  sb = window.supabase.createClient(SUPABASE_URL, key);
+  await loadAppearance();
+  const {data} = await sb.auth.getSession();
+  if(data.session){ S.user = data.session.user; await afterLogin(); }
+  else renderAuth();
+})();
+</script>
+</body>
+</html>
